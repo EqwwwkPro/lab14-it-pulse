@@ -177,6 +177,40 @@ document.addEventListener('DOMContentLoaded', function () {
         updateEvents();
     }
 
+    /* ---------- Главная: обратный отсчёт до ближайшего мероприятия ---------- */
+    var countdown = document.getElementById('countdown');
+
+    if (countdown) {
+        var target = new Date(countdown.dataset.target).getTime();
+        var cells = {
+            days: document.getElementById('cdDays'),
+            hours: document.getElementById('cdHours'),
+            minutes: document.getElementById('cdMinutes'),
+            seconds: document.getElementById('cdSeconds')
+        };
+
+        var pad = function (n) {
+            return n < 10 ? '0' + n : String(n);
+        };
+
+        var tick = function () {
+            var left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+            cells.days.textContent = Math.floor(left / 86400);
+            cells.hours.textContent = pad(Math.floor(left % 86400 / 3600));
+            cells.minutes.textContent = pad(Math.floor(left % 3600 / 60));
+            cells.seconds.textContent = pad(left % 60);
+
+            if (left === 0) {
+                clearInterval(timer);
+                countdown.querySelector('.countdown__timer').innerHTML =
+                    '<span class="badge text-bg-success fs-6">Мероприятие уже идёт!</span>';
+            }
+        };
+
+        var timer = setInterval(tick, 1000);
+        tick();
+    }
+
     /* ---------- Главная: динамическое модальное окно ---------- */
     var modalEl = document.getElementById('eventModal');
 
