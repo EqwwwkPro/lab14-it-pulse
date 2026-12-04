@@ -482,3 +482,99 @@ html {
         transition: none !important;
     }
 }
+
+/* ---------- 10. Шаги участия и обратный отсчёт ---------- */
+.step {
+    position: relative;
+    border-radius: 1rem;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color-translucent);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.step:hover {
+    border-color: rgba(var(--brand-rgb), 0.5);
+    transform: translateY(-4px);
+}
+
+.step__number {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-family: var(--heading-font);
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand), #06b6d4);
+}
+
+.countdown {
+    border-radius: 1.25rem;
+    background-image: linear-gradient(135deg, rgba(var(--brand-rgb), 0.08), rgba(6, 182, 212, 0.08));
+}
+
+.countdown__cell {
+    min-width: 68px;
+    padding: 0.5rem 0.25rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color-translucent);
+}
+
+.countdown__cell span {
+    display: block;
+    font-family: var(--heading-font);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+}
+
+[data-bs-theme="dark"] .countdown__cell span {
+    color: #a5b4fc;
+}
+
+.countdown__cell small {
+    font-size: 0.7rem;
+    color: var(--bs-secondary-color);
+}
+
+/* ---------- 11. Улучшение мобильной версии ---------- */
+@media (max-width: 575.98px) {
+    /* Заголовок баннера не переносится по одной букве */
+    .hero .display-4,
+    .page-hero .display-5 {
+        font-size: 2rem;
+    }
+
+    .hero .btn-lg {
+        width: 100%;
+    }
+
+    /* Фильтры листаются по горизонтали, а не занимают пол-экрана */
+    #filterButtons {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        scrollbar-width: thin;
+    }
+
+    #filterButtons .btn {
+        flex-shrink: 0;
+    }
+
+    .countdown__cell {
+        min-width: 58px;
+    }
+
+    .countdown__cell span {
+        font-size: 1.3rem;
+    }
+
+    .countdown .btn {
+        width: 100%;
+    }
+}
