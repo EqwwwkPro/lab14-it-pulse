@@ -578,3 +578,28 @@ html {
         width: 100%;
     }
 }
+
+/* ---------- 12. Страница 404 ---------- */
+.not-found__art {
+    width: min(320px, 80%);
+    height: auto;
+}
+
+.not-found__code {
+    font-size: clamp(5rem, 22vw, 9rem);
+    line-height: 1;
+    margin: 0.5rem 0 1rem;
+    background: linear-gradient(135deg, var(--brand), #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.not-found__text {
+    max-width: 460px;
+}
+
+/* Подвал 404 не нужно поднимать над кнопкой «Наверх» */
+.not-found + .site-footer {
+    padding-bottom: 1.5rem !important;
+}
