@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Страница не найдена | IT Pulse</title>
+    <!-- GitHub Pages показывает эту страницу по любому неверному адресу, в том числе вложенному
+         (например /lab14-it-pulse/a/b/c). Тег base делает все пути ниже отсчитываемыми от корня проекта. -->
+    <base href="/lab14-it-pulse/">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-bs-theme', saved || (dark ? 'dark' : 'light'));
+        })();
+    </script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar bg-dark site-navbar" data-bs-theme="dark" aria-label="Главное меню">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+            <img src="images/logo.svg" alt="" width="34" height="34" class="brand-logo">
+            IT Pulse
+        </a>
+    </div>
+</nav>
+
+<main class="flex-grow-1 d-flex align-items-center not-found">
+    <div class="container text-center py-5">
+        <!-- Графический элемент: «оборванный» пульс из логотипа -->
+        <svg class="not-found__art" viewBox="0 0 320 120" role="img" aria-label="Линия пульса обрывается">
+            <defs>
+                <linearGradient id="pulse" x1="0" x2="1">
+                    <stop offset="0" stop-color="#4f46e5"/>
+                    <stop offset="1" stop-color="#06b6d4"/>
+                </linearGradient>
+            </defs>
+            <path d="M8 64h70l14-34 22 68 16-46 10 12h40" fill="none" stroke="url(#pulse)"
+                  stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M212 64h18M246 64h10M272 64h6M294 64h2" fill="none" stroke="#06b6d4"
+                  stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+
+        <h1 class="not-found__code fw-bold">404</h1>
+        <h2 class="h3 fw-bold mb-3">Страница не найдена</h2>
+        <p class="text-body-secondary mx-auto mb-4 not-found__text">
+            Возможно, страница была удалена или в адресе есть опечатка.
+            Вернитесь на главную и выберите мероприятие там.
+        </p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+            <a href="index.html" class="btn btn-primary btn-lg px-4">
+                <i class="bi bi-house-door me-1" aria-hidden="true"></i>Вернуться на главную
+            </a>
+            <a href="index.html#events" class="btn btn-outline-primary btn-lg px-4">Мероприятия</a>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer bg-dark text-white py-4" data-bs-theme="dark">
+    <p class="text-center text-white-50 small mb-0">© 2026 IT Pulse. Автор проекта: Шушанов Алишер</p>
+</footer>
+
+</body>
+</html>
