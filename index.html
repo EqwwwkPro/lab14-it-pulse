@@ -306,6 +306,66 @@
             </div>
         </div>
     </section>
+
+    <!-- ===================== Как принять участие ===================== -->
+    <section id="steps" class="section py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="section-title fw-bold">Как принять участие</h2>
+                <p class="text-body-secondary mb-0">Четыре шага от выбора события до сертификата.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="step h-100 p-4">
+                        <span class="step__number">1</span>
+                        <h3 class="h6 fw-bold mt-3">Выберите событие</h3>
+                        <p class="small text-body-secondary mb-0">Найдите мероприятие поиском или фильтром по категории.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="step h-100 p-4">
+                        <span class="step__number">2</span>
+                        <h3 class="h6 fw-bold mt-3">Прочитайте условия</h3>
+                        <p class="small text-body-secondary mb-0">Кнопка «Подробнее» покажет требования, место и время.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="step h-100 p-4">
+                        <span class="step__number">3</span>
+                        <h3 class="h6 fw-bold mt-3">Заполните форму</h3>
+                        <p class="small text-body-secondary mb-0">Регистрация на странице «Контакты» занимает пару минут.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="step h-100 p-4">
+                        <span class="step__number">4</span>
+                        <h3 class="h6 fw-bold mt-3">Приходите</h3>
+                        <p class="small text-body-secondary mb-0">После события на почту придёт электронный сертификат.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Обратный отсчёт до ближайшего мероприятия (заполняется скриптом) -->
+            <div class="countdown card border-0 shadow-sm mt-5" id="countdown" data-target="2026-12-15T10:00:00+05:00">
+                <div class="card-body p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                    <div class="text-center text-md-start">
+                        <div class="small text-body-secondary">Ближайшее мероприятие</div>
+                        <div class="h5 fw-bold mb-0">IT Hackathon, 15 декабря</div>
+                    </div>
+                    <div class="countdown__timer d-flex gap-2" aria-live="off">
+                        <div class="countdown__cell"><span id="cdDays">--</span><small>дней</small></div>
+                        <div class="countdown__cell"><span id="cdHours">--</span><small>часов</small></div>
+                        <div class="countdown__cell"><span id="cdMinutes">--</span><small>минут</small></div>
+                        <div class="countdown__cell"><span id="cdSeconds">--</span><small>секунд</small></div>
+                    </div>
+                    <a href="contacts.html?event=hackathon#register" class="btn btn-success">
+                        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Записаться
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <!-- ===================== Подвал ===================== -->
