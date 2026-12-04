@@ -1,0 +1,484 @@
+/* ==========================================================
+   IT Pulse: собственные стили поверх Bootstrap 5.3
+   Автор: Шушанов Алишер, 2026
+   ========================================================== */
+
+/* ---------- 1. Цветовая гамма и шрифты ---------- */
+:root,
+[data-bs-theme="light"] {
+    --brand: #4f46e5;
+    --brand-dark: #4338ca;
+    --brand-rgb: 79, 70, 229;
+
+    --bs-primary: var(--brand);
+    --bs-primary-rgb: var(--brand-rgb);
+    --bs-primary-text-emphasis: #3730a3;
+    --bs-primary-bg-subtle: #e0e7ff;
+    --bs-primary-border-subtle: #c7d2fe;
+    --bs-link-color: var(--brand);
+    --bs-link-color-rgb: var(--brand-rgb);
+    --bs-link-hover-color: var(--brand-dark);
+    --bs-link-hover-color-rgb: 67, 56, 202;
+
+    --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bs-body-bg: #f8f9fc;
+    --heading-font: "Manrope", "Inter", system-ui, sans-serif;
+    --nav-height: 64px;
+}
+
+[data-bs-theme="dark"] {
+    --bs-primary-text-emphasis: #a5b4fc;
+    --bs-primary-bg-subtle: #1e1b4b;
+    --bs-primary-border-subtle: #3730a3;
+    --bs-link-color: #a5b4fc;
+    --bs-link-color-rgb: 165, 180, 252;
+    --bs-link-hover-color: #c7d2fe;
+    --bs-body-bg: #0f1220;
+    --bs-tertiary-bg: #161a2e;
+    --bs-tertiary-bg-rgb: 22, 26, 46;
+    --bs-body-bg-rgb: 15, 18, 32;
+}
+
+/* Кнопки в фирменном цвете */
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: #3730a3;
+    --bs-btn-active-border-color: #3730a3;
+    --bs-btn-disabled-bg: var(--brand);
+    --bs-btn-disabled-border-color: var(--brand);
+    --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+    --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+    --bs-btn-color: #a5b4fc;
+    --bs-btn-border-color: #6366f1;
+}
+
+.text-primary {
+    color: var(--brand) !important;
+}
+
+[data-bs-theme="dark"] .text-primary {
+    color: #a5b4fc !important;
+}
+
+/* ---------- 2. Типографика ---------- */
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.footer-brand,
+.display-4 {
+    font-family: var(--heading-font);
+    letter-spacing: -0.02em;
+}
+
+.section-title {
+    position: relative;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 56px;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--brand), #06b6d4);
+    transform: translateX(-50%);
+}
+
+.section-title--left::after {
+    left: 0;
+    transform: none;
+}
+
+/* Якорные переходы не прячут заголовок под закреплённым меню */
+section[id],
+header[id],
+footer[id] {
+    scroll-margin-top: var(--nav-height);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- 3. Навигация ---------- */
+.site-navbar {
+    min-height: var(--nav-height);
+    background-color: #111827 !important;
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), #06b6d4);
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.site-navbar .nav-link {
+    position: relative;
+    font-weight: 500;
+}
+
+/* Активный пункт меню */
+.site-navbar .nav-link.active {
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .site-navbar .nav-link {
+        padding-inline: 0.85rem !important;
+    }
+
+    .site-navbar .nav-link.active::after {
+        content: "";
+        position: absolute;
+        left: 0.85rem;
+        right: 0.85rem;
+        bottom: 0.15rem;
+        height: 2px;
+        border-radius: 2px;
+        background: #818cf8;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .site-navbar .nav-link.active {
+        color: #a5b4fc;
+    }
+}
+
+.theme-toggle {
+    border-radius: 10px;
+}
+
+/* Логотип сайта (картинка из папки images) */
+.brand-logo {
+    border-radius: 10px;
+}
+
+/* ---------- 4. Hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.16) 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.45) 0, transparent 40%),
+        linear-gradient(135deg, #4338ca 0%, #6d28d9 60%, #7c3aed 100%);
+}
+
+/* Лёгкая «сетка» на фоне баннера */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+    pointer-events: none;
+}
+
+.hero-lead {
+    max-width: 640px;
+    opacity: 0.92;
+}
+
+.hero-facts .list-inline-item {
+    margin: 0.25rem 0.75rem;
+    opacity: 0.9;
+}
+
+/* Шапка внутренних страниц: тот же фон, но ниже по высоте */
+.page-hero {
+    padding-block: 3.5rem !important;
+}
+
+/* ---------- 5. Карточки мероприятий ---------- */
+.event-card {
+    --accent: 79, 70, 229;
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Эффект при наведении */
+.event-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(var(--accent), 0.45);
+    box-shadow: 0 1rem 2rem rgba(var(--accent), 0.18) !important;
+}
+
+.event-card__head {
+    display: grid;
+    place-items: center;
+    height: 110px;
+    font-size: 2.5rem;
+    color: rgb(var(--accent));
+    background-color: rgba(var(--accent), 0.12);
+    background-image: radial-gradient(circle at 80% 20%, rgba(var(--accent), 0.18), transparent 55%);
+}
+
+.event-card__head i {
+    transition: transform 0.3s ease;
+}
+
+.event-card:hover .event-card__head i {
+    transform: scale(1.15) rotate(-6deg);
+}
+
+.event-category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgb(var(--accent));
+}
+
+[data-bs-theme="dark"] .event-category,
+[data-bs-theme="dark"] .event-card__head {
+    filter: brightness(1.35);
+}
+
+.event-date {
+    color: var(--bs-secondary-color);
+    font-weight: 500;
+}
+
+/* Завершённое мероприятие выглядит приглушённо */
+.event-col[data-status="closed"] .event-card {
+    opacity: 0.8;
+}
+
+.event-col[data-status="closed"] .event-card__head {
+    filter: grayscale(0.7);
+}
+
+/* Плавное появление карточек при фильтрации */
+.event-col.is-visible {
+    animation: fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.toolbar {
+    border-radius: 1rem;
+}
+
+/* ---------- 6. О проекте ---------- */
+.about-list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.about-list i {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--brand);
+    background: var(--bs-primary-bg-subtle);
+}
+
+[data-bs-theme="dark"] .about-list i {
+    color: #a5b4fc;
+}
+
+.stat {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color-translucent);
+}
+
+.stat__value {
+    font-family: var(--heading-font);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--brand);
+}
+
+[data-bs-theme="dark"] .stat__value {
+    color: #a5b4fc;
+}
+
+/* ---------- 7. Контакты, FAQ и форма ---------- */
+.contact-card {
+    border-radius: 1rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgba(var(--brand-rgb), 0.15) !important;
+}
+
+.contact-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-inline: auto;
+    border-radius: 16px;
+    font-size: 1.75rem;
+    color: var(--brand);
+    background: var(--bs-primary-bg-subtle);
+}
+
+[data-bs-theme="dark"] .contact-card__icon {
+    color: #a5b4fc;
+}
+
+.accordion {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.accordion-button {
+    font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 0.25rem rgba(var(--brand-rgb), 0.2);
+}
+
+.form-check-input:checked {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+.register-card {
+    border-radius: 1.25rem;
+}
+
+/* ---------- 8. Подвал ---------- */
+.site-footer {
+    background-color: #111827 !important;
+}
+
+.footer-brand {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-heading {
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    padding-left: 4px;
+}
+
+.social-link {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-link:hover {
+    color: #fff;
+    background: var(--brand);
+    transform: translateY(-3px);
+}
+
+/* ---------- 9. Кнопка «Наверх» ---------- */
+.back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1030;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* На телефоне кнопка «Наверх» не перекрывает строку с автором */
+@media (max-width: 767.98px) {
+    .site-footer {
+        padding-bottom: 5rem !important;
+    }
+}
+
+/* Уважаем системную настройку «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
